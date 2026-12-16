@@ -648,7 +648,7 @@ function budgetView() {
 }
 const euro = n => n.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
 function paidBlock() {
-  const P = trip.paid || []; if (!P.length) return "";
+  const P = (trip.paid || []).filter(Boolean); if (!P.length) return "";
   const tot = P.reduce((a, x) => a + x[2], 0), np = trip.people || 1;
   const solo = P.filter(x => x[3] && x[3].solo), soloTot = solo.reduce((a, x) => a + x[2], 0), shared = tot - soloTot;
   return `<h2 class="pageh" style="margin-top:8px">Déjà réservé</h2>
@@ -664,7 +664,7 @@ function paidBlock() {
    Enregistrés sur l'appareil : { people:[{id,name}], exp:[{id,title,amount,cur,paidBy,split:[ids],date,kind,paidRef}], rate } */
 const CK = () => "cv-comptes-" + trip.id;
 const getC = () => {
-  const c = ls.get(CK()) || {}, exp = c.exp || [];
+  const c = ls.get(CK()) || {}, exp = (c.exp || []).filter(e => !(e.paidRef != null && (trip.paid || [])[e.paidRef] === null));
   exp.forEach(e => { const x = e.paidRef != null && (trip.paid || [])[e.paidRef]; if (x && (e.amount !== x[2] || e.title !== x[0])) { e.amount = x[2]; e.title = x[0]; } });
   return { people: c.people || [], exp, rate: getRate().v };
 };
@@ -726,7 +726,7 @@ function comptesView() {
     return l.length ? `<span class="debts">${l.map(id => { const done = (e.settled || []).includes(id);
       return `<span class="debt${done ? " done" : ""}"><span>${esc(nameOf(c, id))} doit ${euro(share)} à ${esc(nameOf(c, e.paidBy))}</span><button class="chip${done ? " ok" : ""}" data-sexp="${e.id}|${id}">${done ? ic("check") + "Remboursé" : "Marquer remboursé"}</button></span>`; }).join("")}</span>` : "";
   };
-  const pendingPaid = (trip.paid || []).map((x, i) => [x, i]).filter(([, i]) => !c.exp.some(e => e.paidRef === i));
+  const pendingPaid = (trip.paid || []).map((x, i) => [x, i]).filter(([x, i]) => x && !c.exp.some(e => e.paidRef === i));
   const exps = c.exp.slice().sort((x, y) => (y.date || "").localeCompare(x.date || "") || y.created - x.created);
   return `<main class="full"><section style="min-width:0;max-width:760px">
    <h2 class="pageh" style="margin-top:8px">Comptes</h2>

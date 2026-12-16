@@ -110,8 +110,9 @@ Page **Modifier un voyage** → « Partir du modèle », remplis le fichier, cr�
 
 ## Londres : à vérifier avant de réserver
 
-- **Transfert retour** : le chauffeur arrive à 5h00 devant l'hôtel et n'attend que 15 min.
-- **Vol retour 7h35** : arrivée à Gatwick vers 6h08, faire l'enregistrement British Airways en ligne la veille.
+- **Transferts** : confirmer sur WhatsApp le nombre de personnes et de bagages au transporteur au moins 24 h avant. Au retour, le chauffeur arrive à 5h00 devant l'hôtel et n'attend que 15 min.
+- **Vol retour 7h35** : arrivée à Gatwick vers 6h08, enregistrement British Airways en ligne la veille, bagages cabine seulement.
+- **Bagages easyJet à l'aller** : petit sac gratuit 45 × 36 × 20 cm ; la grande valise cabine n'est comprise qu'avec l'option payée.
 - **Mundo Pixar** (Wembley) ferme définitivement le 3 janvier 2027 : retiré du programme et remplacé par la Wallace Collection (gratuite) le jeudi 27.
 - **Jellycat chez Selfridges** et **Babylon Park** (entrée gratuite, jeux payants) : vérifier qu'ils sont toujours là.
 - **Sky Garden** et **Horizon 22** : billets gratuits mis en ligne le lundi, environ 3 semaines avant. Le dimanche, Horizon 22 ferme à 16h et la terrasse du Sky Garden à 18h.
